@@ -168,7 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <circle cx="760" cy="430" r="120" fill="#ffb59c" opacity=".55"/>
     <circle cx="760" cy="430" r="78" fill="#ffd2bf" opacity=".8"/>
     <path d="M0 470 L120 380 L210 430 L330 300 L420 360 L520 250 L640 360 L720 310 L840 400 L950 290 L1060 370 L1200 300 L1200 700 L0 700Z" fill="url(#m1)"/>
-    <path d="M330 300 L372 330 L350 334 L330 322 L306 336 L300 322Z M520 250 L566 300 L540 296 L520 282 L498 300 L488 286Z M950 290 L992 326 L966 322 L950 312 L930 326 L922 316Z" fill="#ffe8de" opacity=".9"/>
+    <path id="caps" fill="#ffe8de" opacity=".9"/>
     <path d="M0 560 L160 470 L300 520 L460 430 L600 500 L760 450 L900 520 L1060 460 L1200 510 L1200 700 L0 700Z" fill="url(#m2)"/>
     <g id="trees" fill="#2a0c12"></g>
     <rect y="610" width="1200" height="90" fill="#22090e"/>
@@ -315,6 +315,10 @@ const st=document.getElementById('stripes');
 let s='';for(let y=-120;y<560;y+=40){s+=`<path d="M940 ${y+250}l140 -70v20l-140 70z" fill="#d7263d"/><path d="M940 ${y+270}l140 -70v10l-140 70z" fill="#2f5d8a"/>`}
 st.innerHTML=s;
 
+const pk=[[0,470],[120,380],[210,430],[330,300],[420,360],[520,250],[640,360],[720,310],[840,400],[950,290],[1060,370],[1200,300]];
+let cp='';[3,5,9].forEach(i=>{const[P,L,R]=[pk[i],pk[i-1],pk[i+1]],t=.3,f=(A,k)=>[P[0]+(A[0]-P[0])*k,P[1]+(A[1]-P[1])*k],a=f(L,t),b=f(R,t),a2=f(L,t*.5),b2=f(R,t*.5);
+cp+=`M${P}L${b}L${b2[0]} ${b2[1]+12}L${P[0]} ${P[1]+(a[1]-P[1])*.6}L${a2[0]} ${a2[1]+12}L${a}Z`});
+document.getElementById('caps').setAttribute('d',cp);
 const tr=document.getElementById('trees');
 let seed=7,rnd=()=>(seed=seed*16807%2147483647)/2147483647,t='';
 for(let i=0;i<46;i++){const x=i*27+rnd()*14,h=34+rnd()*40,b=612;t+=`<path d="M${x} ${b}l${h*.28} -${h} ${h*.28} ${h}z"/>`}
