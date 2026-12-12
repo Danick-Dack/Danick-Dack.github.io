@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тау — барбершоп в Алматы (концепт)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Crect width=%2728%27 height=%2728%27 rx=%276%27 fill=%27%233b1218%27/%3E%3Cpath d=%27M3 23 11 9l5 8 3-4 6 10z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<meta name="description" content="Барбершоп «Тау»: мужские стрижки, борода, бритьё. Запись онлайн через Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: уверенный мужской барбершоп, тёплый и без пафоса
+   IDEA вывеска барбершопа у подножия Алатау: полосатый столб и прайс-доска
+   PICTURE горы на закате во всю ширину шапки, справа крутится барберский столб
+   COLOUR бордовый закат как главный цвет, белый, красный столба, стальной синий
+   TYPE Unbounded для заголовков + Golos Text для текста
+   LAYOUT шапка: заголовок слева над небом, сцена фоном; на телефоне сцена под текстом */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150b0d);--ink:light-dark(#1d1214,#f3ebe8);--muted:light-dark(#6b5a5d,#b9a8a6);--line:light-dark(#eadfdd,#33222a);--surf:light-dark(#faf4f2,#1f1216);--wine:#3b1218;--red:#d7263d;--blue:#2f5d8a;--sand:#ffd9c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,44px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.note{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font:600 16px "Golos Text",sans-serif;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s}
+.btn:hover{background:#b81d31;transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.btn svg{transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.ghost:hover{background:rgba(255,255,255,.1)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--wine);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Unbounded,sans-serif;text-decoration:none}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;opacity:.85;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+.links a:hover{opacity:1;background-size:100% 1.5px}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;background:var(--wine);color:#fff;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding:clamp(40px,7vw,96px) max(5vw,16px) 24px;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(40px,6.4vw,84px);max-width:11ch}
+.hero p{max-width:34ch;font-size:clamp(17px,1.6vw,20px);color:#ffe6dc;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:15px;color:#ffd9c9}
+.facts b{display:block;font:700 22px Unbounded,sans-serif;color:#fff}
+.scene{display:block;width:100%;height:320px}
+@media(min-width:761px){.hero{min-height:min(88svh,760px)}.scene{position:absolute;inset:0;height:100%}.hero .txt{padding-bottom:220px}}
+.pole{animation:roll 2.4s linear infinite}
+@keyframes roll{to{transform:translateY(-120px)}}
+@media(prefers-reduced-motion:reduce){.pole{animation:none}html{scroll-behavior:auto}.btn,.links a{transition:none}}
+/* prices */
+.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,96px);align-items:start}
+.prices aside p{color:var(--muted);max-width:32ch}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{border-top:1px solid var(--line)}
+.list h3{font:600 19px "Golos Text",sans-serif;letter-spacing:0}
+.list .d{grid-column:1;color:var(--muted);font-size:15px}
+.list .p{grid-row:1/3;grid-column:2;text-align:right;font:700 clamp(18px,2vw,24px) Unbounded,sans-serif;white-space:nowrap}
+.list .p small{display:block;font:400 13px "Golos Text",sans-serif;color:var(--muted)}
+.pay{margin-top:20px;font-size:15px;color:var(--muted)}
+@media(max-width:760px){.prices{grid-template-columns:minmax(0,1fr)}}
+/* masters */
+.masters{background:var(--surf)}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.mhead p{color:var(--muted);max-width:36ch;margin:0}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.m{background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.m svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.m .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.m h3{font-size:22px}
+.m .r{color:var(--muted);font-size:15px}
+.m .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.m .tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--surf)}
+.m button{margin-top:auto;align-self:start;background:none;border:0;color:var(--red);font:600 16px "Golos Text",sans-serif;padding:10px 0;cursor:pointer;min-height:44px}
+.m button:hover{text-decoration:underline}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.m{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr)}.m svg{height:100%;aspect-ratio:auto;object-fit:cover}}
+@media(max-width:420px){.m{grid-template-columns:minmax(0,1fr)}.m svg{aspect-ratio:4/3}}
+/* booking */
+.book{background:var(--wine);color:#fff}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.book ol{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:18px}
+.book li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;color:#ffe3d8}
+.book li b{color:#fff;display:block}
+.ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.phone{background:#0f1a24;border-radius:30px;padding:12px;max-width:360px;width:100%;margin-inline:auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}
+.chat{background:#17222f;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}
+.ch{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px}
+.ch i{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:700 13px Unbounded,sans-serif;font-style:normal}
+.ch small{display:block;color:#8aa0b5;font-size:12px}
+.bot,.me{max-width:82%;padding:8px 12px;border-radius:14px}
+.bot{background:#22303f;align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:#2b5278;align-self:flex-end;border-bottom-right-radius:4px}
+.kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kb span{background:#2a3a4c;border-radius:8px;padding:7px 4px;text-align:center;font-size:13px;white-space:nowrap}
+.kb .on{background:#3a6ea5}
+@media(max-width:760px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+/* reviews */
+.rgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-top:36px}
+.rv{border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rv:first-child{background:var(--surf);border-color:transparent}
+.rv:first-child q{font-size:21px}
+.rv q{quotes:none;font-size:17px}
+.rv .w{margin-top:auto;font-size:15px;color:var(--muted)}
+.stars{color:var(--red);letter-spacing:2px;font-size:15px}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+/* contacts */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:stretch}
+dl{margin:28px 0 0;display:grid;gap:18px}
+dt{font-size:14px;color:var(--muted)}
+dd{margin:2px 0 0;font-size:19px;font-weight:500}
+.map{position:relative;border-radius:6px;overflow:hidden;min-height:340px;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--wine);color:#ffd9c9;padding:32px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1d1214;color:#fff;padding:14px 20px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px);transition:.3s cubic-bezier(.22,1,.36,1);z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Тау, наверх">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 24 11 8l5 8 3-4 7 12z" fill="#fff"/><path d="M11 8l2.4 4.3-2.4-1-2.2 1z" fill="#ffd9c4"/></svg>Тау
+    </a>
+    <div class="links">
+      <a href="#prices">Цены</a><a href="#masters">Мастера</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </div>
+    <button class="btn" data-book>Записаться</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="txt">
+    <h1>Барбершоп у подножия гор</h1>
+    <p>Мужские стрижки, борода и бритьё опасной бритвой. Записывайтесь в Telegram за минуту, без звонков.</p>
+    <div class="cta">
+      <button class="btn" data-book>Записаться в Telegram
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="btn ghost" href="#prices">Смотреть цены</a>
+    </div>
+    <div class="facts">
+      <span><b>10:00–21:00</b>каждый день</span>
+      <span><b>от 4 500 ₸</b>за услугу</span>
+      <span><b>3 мастера</b>опыт от 4 лет</span>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1218"/><stop offset=".55" stop-color="#7a2530"/><stop offset="1" stop-color="#e0715f"/></linearGradient>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c3a45"/><stop offset="1" stop-color="#6a2632"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1e28"/><stop offset="1" stop-color="#40141c"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+      <clipPath id="tube"><rect x="972" y="250" width="76" height="300" rx="6"/></clipPath>
+    </defs>
+    <rect width="1200" height="700" fill="url(#sky)"/>
+    <circle cx="760" cy="430" r="120" fill="#ffb59c" opacity=".55"/>
+    <circle cx="760" cy="430" r="78" fill="#ffd2bf" opacity=".8"/>
+    <path d="M0 470 L120 380 L210 430 L330 300 L420 360 L520 250 L640 360 L720 310 L840 400 L950 290 L1060 370 L1200 300 L1200 700 L0 700Z" fill="url(#m1)"/>
+    <path d="M330 300 L372 330 L350 334 L330 322 L306 336 L300 322Z M520 250 L566 300 L540 296 L520 282 L498 300 L488 286Z M950 290 L992 326 L966 322 L950 312 L930 326 L922 316Z" fill="#ffe8de" opacity=".9"/>
+    <path d="M0 560 L160 470 L300 520 L460 430 L600 500 L760 450 L900 520 L1060 460 L1200 510 L1200 700 L0 700Z" fill="url(#m2)"/>
+    <g id="trees" fill="#2a0c12"></g>
+    <rect y="610" width="1200" height="90" fill="#22090e"/>
+    <rect x="958" y="560" width="104" height="16" rx="4" fill="#1a0609"/>
+    <ellipse cx="1010" cy="612" rx="110" ry="10" fill="#000" opacity=".35"/>
+    <rect x="980" y="576" width="60" height="36" fill="#2b0d12"/>
+    <rect x="964" y="232" width="92" height="20" rx="8" fill="#e9dcd8"/>
+    <rect x="964" y="548" width="92" height="20" rx="8" fill="#e9dcd8"/>
+    <circle cx="1010" cy="222" r="18" fill="#e9dcd8"/>
+    <rect x="972" y="250" width="76" height="300" fill="#fff"/>
+    <g clip-path="url(#tube)"><g class="pole" id="stripes"></g></g>
+    <rect x="972" y="250" width="76" height="300" fill="url(#gl)"/>
+  </svg>
+</header>
+
+<section class="band" id="prices">
+  <div class="wrap prices">
+    <aside>
+      <h2>Услуги и цены</h2>
+      <p>Цены фиксированные, без доплат за «сложность». Мытьё головы и укладка входят в стрижку.</p>
+      <button class="btn" data-book>Выбрать время</button>
+    </aside>
+    <div>
+      <ul class="list" id="svc"></ul>
+      <p class="pay">Оплата наличными, картой или через Kaspi QR.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band masters" id="masters">
+  <div class="wrap">
+    <div class="mhead">
+      <h2>Мастера</h2>
+      <p>Можно выбрать конкретного мастера при записи или взять первое свободное время.</p>
+    </div>
+    <div class="mgrid" id="mst"></div>
+  </div>
+</section>
+
+<section class="band book">
+  <div class="wrap bgrid">
+    <div>
+      <h2>Запись через Telegram-бота</h2>
+      <ol>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg></span><span><b>Выберите услугу и мастера</b>Бот покажет цену и длительность.</span></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Нажмите на свободное время</b>Видно только реально свободные окна.</span></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span><span><b>Получите напоминание</b>За 2 часа до визита. Перенести можно в том же чате.</span></li>
+      </ol>
+      <button class="btn" data-book>Открыть бота</button>
+    </div>
+    <div class="phone" aria-label="Пример переписки с ботом записи">
+      <div class="chat">
+        <div class="ch"><i>Т</i><div>Тау · запись<small>бот</small></div></div>
+        <div class="bot">Салем! Что делаем сегодня?</div>
+        <div class="me">Стрижка + борода</div>
+        <div class="bot">К кому записать? Свободно в пятницу у Айдара:</div>
+        <div class="kb"><span>12:00</span><span class="on">14:30</span><span>17:00</span></div>
+        <div class="me">14:30</div>
+        <div class="bot">Готово. Айдар ждёт вас в пятницу в 14:30, стрижка + борода, 10 000 ₸. Напомню за 2 часа.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="wrap">
+    <h2>Отзывы</h2>
+    <p class="note">Это демо-сайт: отзывы ниже написаны как пример.</p>
+    <div class="rgrid" id="rvw"></div>
+  </div>
+</section>
+
+<section class="band" id="contacts" style="padding-top:0">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Как нас найти</h2>
+      <dl>
+        <div><dt>Адрес</dt><dd>Алматы, пр. Примерный, 101</dd></div>
+        <div><dt>Часы работы</dt><dd>Каждый день, 10:00–21:00</dd></div>
+        <div><dt>Телефон</dt><dd>+7 (700) 000-00-00</dd></div>
+        <div><dt>Instagram</dt><dd>@tau.barber.demo</dd></div>
+      </dl>
+      <p style="margin-top:28px"><button class="btn" data-book>Записаться</button></p>
+    </div>
+    <div class="map" role="img" aria-label="Схема проезда, заглушка вместо карты">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="400" fill="var(--surf)"/>
+        <g stroke="var(--line)" stroke-width="18" fill="none"><path d="M-10 120H610M-10 280H610M140-10V410M330-10V410M480-10V410"/></g>
+        <path d="M-10 360 Q200 300 300 340 T610 300" stroke="#9cc3e0" stroke-width="14" fill="none" opacity=".6"/>
+        <g stroke="var(--muted)" stroke-width="3" fill="none" opacity=".5"><path d="M-10 200H610M240-10V410"/></g>
+        <path d="M330 120H480" stroke="var(--red)" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <g transform="translate(330 200)"><circle r="40" fill="var(--red)" opacity=".15"/><path d="M0 0c-14-18-22-28-22-40a22 22 0 0 1 44 0c0 12-8 22-22 40z" fill="var(--red)"/><circle cy="-40" r="8" fill="#fff"/></g>
+        <text x="350" y="232" font-size="15" font-family="Golos Text,sans-serif" fill="var(--ink)" style="paint-order:stroke;stroke:var(--surf);stroke-width:5px">Тау</text>
+        <text x="20" y="384" font-size="13" font-family="Golos Text,sans-serif" fill="var(--muted)">Карта-заглушка: здесь будет 2ГИС или Google Maps</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Барбершоп «Тау»</span>
+    <span>Демо-сайт: название, адрес, телефон и отзывы вымышлены.</span>
+    <a href="https://danick-dack.github.io/#tau">Developed by Daniyar Dauletuly</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const svc=[
+  ["Мужская стрижка","Консультация, стрижка, мытьё и укладка","7 000","60 мин"],
+  ["Стрижка + борода","Стрижка и оформление бороды с горячим полотенцем","10 000","90 мин"],
+  ["Оформление бороды","Форма, контур, уход маслом","4 500","30 мин"],
+  ["Бритьё опасной бритвой","Распаривание, бритьё, охлаждающий компресс","6 000","45 мин"],
+  ["Детская стрижка","Для мальчиков до 12 лет","5 000","40 мин"],
+  ["Отец и сын","Две стрижки в одно время у двух мастеров","11 000","60 мин"]
+];
+document.getElementById('svc').innerHTML=svc.map(([n,d,p,t])=>`<li><h3>${n}</h3><span class="d">${d}</span><span class="p">${p} ₸<small>${t}</small></span></li>`).join('');
+
+const ms=[
+  {n:"Айдар",r:"Старший барбер, 7 лет",t:["фейды","борода","бритьё"],bg:"#7a2530",skin:"#c98d6b",hair:"top",beard:true},
+  {n:"Тимур",r:"Барбер, 5 лет",t:["классика","кроп","текстура"],bg:"#2f5d8a",skin:"#d9a07c",hair:"side",beard:false},
+  {n:"Ерлан",r:"Барбер, 4 года",t:["детские","андеркат","укладка"],bg:"#b8683f",skin:"#b97a58",hair:"buzz",beard:true}
+];
+const face=m=>{
+  const hair={top:'<path d="M118 92c0-34 24-52 42-52s42 18 42 52c-8-14-22-20-42-20s-34 6-42 20z" fill="#1d1214"/>',
+    side:'<path d="M116 100c-4-38 22-60 50-58 22 2 40 20 38 54-10-18-40-26-66-20-10 4-16 12-22 24z" fill="#2a1a12"/>',
+    buzz:'<path d="M120 96c0-30 20-48 40-48s40 18 40 48c-10-10-24-14-40-14s-30 4-40 14z" fill="#3a2a22" opacity=".85"/>'}[m.hair];
+  const beard=m.beard?'<path d="M124 118c4 34 18 50 36 50s32-16 36-50c-6 10-20 14-36 14s-30-4-36-14z" fill="#1d1214"/>':'';
+  return `<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="${m.bg}"/><circle cx="270" cy="40" r="60" fill="#fff" opacity=".08"/><path d="M60 240c6-46 46-70 100-70s94 24 100 70z" fill="#f3ebe8"/><path d="M60 240c6-46 46-70 100-70s94 24 100 70z" fill="#000" opacity=".12" transform="translate(160 0) scale(.5 1)"/><rect x="146" y="140" width="28" height="36" fill="${m.skin}"/><ellipse cx="160" cy="112" rx="42" ry="52" fill="${m.skin}"/><path d="M160 60a42 52 0 0 1 0 104z" fill="#000" opacity=".08"/>${hair}${beard}<path d="M60 240c10-30 30-48 56-58l44 40 44-40c26 10 46 28 56 58z" fill="#1d1214" opacity=".85"/></svg>`;
+};
+document.getElementById('mst').innerHTML=ms.map(m=>`<article class="m">${face(m)}<div class="b"><h3>${m.n}</h3><span class="r">${m.r}</span><div class="tags">${m.t.map(x=>`<span>${x}</span>`).join('')}</div><button data-book="${m.n}">Записаться к ${m.n==="Айдар"?"Айдару":m.n==="Тимур"?"Тимуру":"Ерлану"}</button></div></article>`).join('');
+
+const rv=[
+  ["Хожу к Айдару полгода. Ни разу не ждал больше пяти минут, фейд держится две недели. Записываюсь прямо в Telegram, пока еду в такси.","Арман, пример отзыва"],
+  ["Привёл сына, пока сам стригся у соседнего мастера. Удобно, что можно в одно время.","Данияр, пример отзыва"],
+  ["Бритьё опасной бритвой понравилось, кожа потом спокойная. Приду ещё.","Сергей, пример отзыва"]
+];
+document.getElementById('rvw').innerHTML=rv.map(([q,w])=>`<figure class="rv" style="margin:0"><span class="stars" aria-label="5 из 5">★★★★★</span><q>${q}</q><figcaption class="w">${w}</figcaption></figure>`).join('');
+
+const st=document.getElementById('stripes');
+let s='';for(let y=-120;y<560;y+=40){s+=`<path d="M940 ${y+250}l140 -70v20l-140 70z" fill="#d7263d"/><path d="M940 ${y+270}l140 -70v10l-140 70z" fill="#2f5d8a"/>`}
+st.innerHTML=s;
+
+const tr=document.getElementById('trees');
+let seed=7,rnd=()=>(seed=seed*16807%2147483647)/2147483647,t='';
+for(let i=0;i<46;i++){const x=i*27+rnd()*14,h=34+rnd()*40,b=612;t+=`<path d="M${x} ${b}l${h*.28} -${h} ${h*.28} ${h}z"/>`}
+tr.innerHTML=t;
+
+const toast=document.getElementById('toast');let tm;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();
+  const who=b.dataset.book;toast.textContent=`Здесь откроется Telegram-бот записи${who?` (мастер: ${who})`:''}. Это демо, ссылку подставим под ваш бизнес.`;
+  toast.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('show'),3600)});
+}
+</script>
+</body>
+</html>
