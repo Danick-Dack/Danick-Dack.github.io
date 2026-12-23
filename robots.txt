@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://danick-dack.github.io/sitemap.xml
